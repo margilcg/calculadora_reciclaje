@@ -249,6 +249,7 @@
                                     <button onclick="abrirModal(1)" class="w-4 h-4 inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white rounded-pill text-[9px] transition-colors">1</button>
                                 </p>
                                 <p class="text-4xl sm:text-5xl font-medium tracking-tight text-white"><span id="res-co2-total">0</span> <span class="text-lg sm:text-xl font-normal text-white/50">kg CO₂e</span></p>
+                                <p class="text-[11px] text-brand-light/70 font-medium mt-1">Incluye <span id="res-co2-relleno">0</span> kg por metano de relleno evitado</p>
                             </div>
                             <div class="text-4xl opacity-80 relative z-10">☁️</div>
                         </div>
@@ -283,7 +284,7 @@
                             <div class="bg-white border border-slate-200 p-5 rounded-2xl flex items-center shadow-sm">
                                 <div class="text-3xl sm:text-4xl mr-4">💡</div>
                                 <div>
-                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">Casas iluminadas <button onclick="abrirModal(4)" class="w-3.5 h-3.5 inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-600 rounded-pill text-[8px] transition-colors">4</button></p>
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">Casas abastecidas <button onclick="abrirModal(4)" class="w-3.5 h-3.5 inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-600 rounded-pill text-[8px] transition-colors">4</button></p>
                                     <p class="text-2xl font-semibold text-yellow-500" id="res-casas">0</p>
                                     <p class="text-[10px] text-slate-400 font-medium mt-0.5">Abastecimiento en México / año</p>
                                 </div>
@@ -297,19 +298,11 @@
                                 </div>
                             </div>
                             <div class="bg-white border border-slate-200 p-5 rounded-2xl flex items-center shadow-sm">
-                                <div class="text-3xl sm:text-4xl mr-4">👤</div>
-                                <div>
-                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">Huella por persona <button onclick="abrirModal(6)" class="w-3.5 h-3.5 inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-600 rounded-pill text-[8px] transition-colors">6</button></p>
-                                    <p class="text-2xl font-semibold text-purple-600" id="res-personas">0</p>
-                                    <p class="text-[10px] text-slate-400 font-medium mt-0.5">Huella anual en MTY</p>
-                                </div>
-                            </div>
-                            <div class="bg-white border border-slate-200 p-5 rounded-2xl flex items-center shadow-sm">
                                 <div class="text-3xl sm:text-4xl mr-4">🛣️</div>
                                 <div>
                                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">Km no recorridos <button onclick="abrirModal(7)" class="w-3.5 h-3.5 inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-600 rounded-pill text-[8px] transition-colors">7</button></p>
                                     <p class="text-2xl font-semibold text-slate-700" id="res-km">0</p>
-                                    <p class="text-[10px] text-slate-400 font-medium mt-0.5">En un auto sedán promedio</p>
+                                    <p class="text-[10px] text-slate-400 font-medium mt-0.5">En un auto de pasajeros promedio</p>
                                 </div>
                             </div>
                             <div class="bg-white border border-slate-200 p-5 rounded-2xl flex items-center shadow-sm">
@@ -320,7 +313,23 @@
                                     <p class="text-[10px] text-slate-400 font-medium mt-0.5">Viajes redondos por pasajero</p>
                                 </div>
                             </div>
-                            <div class="bg-white border border-slate-200 p-5 rounded-2xl flex items-center shadow-sm sm:col-span-2">
+                            <div class="bg-white border border-slate-200 p-5 rounded-2xl flex items-center shadow-sm">
+                                <div class="text-3xl sm:text-4xl mr-4">✈️</div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">Vuelos GDL-CDMX <button onclick="abrirModal(9)" class="w-3.5 h-3.5 inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-600 rounded-pill text-[8px] transition-colors">8</button></p>
+                                    <p class="text-2xl font-semibold text-sky-500" id="res-vuelos-gdl">0</p>
+                                    <p class="text-[10px] text-slate-400 font-medium mt-0.5">Viajes redondos por pasajero</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-5 rounded-2xl flex items-center shadow-sm">
+                                <div class="text-3xl sm:text-4xl mr-4">👤</div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">Huella por persona <button onclick="abrirModal(6)" class="w-3.5 h-3.5 inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-600 rounded-pill text-[8px] transition-colors">6</button></p>
+                                    <p class="text-2xl font-semibold text-purple-600" id="res-personas">0</p>
+                                    <p class="text-[10px] text-slate-400 font-medium mt-0.5">Huella anual en MTY</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-5 rounded-2xl flex items-center shadow-sm">
                                 <div class="text-3xl sm:text-4xl mr-4">🛢️</div>
                                 <div>
                                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">Petróleo ahorrado <button onclick="abrirModal(2)" class="w-3.5 h-3.5 inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-600 rounded-pill text-[8px] transition-colors">2</button></p>
@@ -336,7 +345,7 @@
                 <div class="mt-8 pt-6 border-t border-slate-300/80">
                     <h3 class="text-xs font-semibold text-brand-soft mb-3 uppercase tracking-widest text-center sm:text-left">Tu Resumen de Auditoría</h3>
                     <div class="relative">
-                        <textarea id="texto-resumen" class="w-full h-32 p-4 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-brand-ink font-mono resize-none focus:outline-none focus:border-brand-primary shadow-sm" readonly>Calcula tus materiales para generar el reporte...</textarea>
+                        <textarea id="texto-resumen" class="w-full h-44 p-4 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-brand-ink font-mono resize-none focus:outline-none focus:border-brand-primary shadow-sm" readonly>Calcula tus materiales para generar el reporte...</textarea>
                         <button onclick="copiarResumen()" id="btn-copiar" class="absolute bottom-4 right-4 bg-brand-deep hover:bg-brand-primary text-white text-xs font-bold py-2.5 px-4 rounded-pill shadow-md transition-all flex items-center gap-2">
                             <span>📋</span> Copiar resumen
                         </button>
@@ -376,7 +385,7 @@
                     <div class="md:col-span-2 space-y-2">
                         <h4 class="text-xs font-semibold text-brand-light uppercase tracking-[0.2em]">⚖️ Nota Metodológica y Legal</h4>
                         <p class="text-xs text-white/65 leading-relaxed font-body text-justify">
-                            Esta calculadora está basada en el modelo WARM de la EPA de EUA con equivalencias adaptadas a México, ya que actualmente a nivel nacional no se cuenta con un modelo estandarizado para calcular emisiones y energía evitados por reciclar. Es una herramienta referencial para dimensionar los beneficios de la correcta gestión de residuos.
+                            Esta calculadora está basada en el modelo WARM de la EPA de EUA (emisiones y energía netas del reciclaje frente a la producción con insumos vírgenes y, en papel y cartón, frente al metano de un relleno sanitario de México) con equivalencias adaptadas a México, ya que actualmente a nivel nacional no se cuenta con un modelo estandarizado para calcular emisiones y energía evitados por reciclar. Es una herramienta referencial para dimensionar los beneficios de la correcta gestión de residuos.
                         </p>
                     </div>
                     <div class="space-y-2">
@@ -408,7 +417,7 @@
                 <h3 class="text-lg font-semibold text-brand-ink flex items-center gap-2"><span class="text-xl">📚</span> Fuente del dato</h3>
                 <button onclick="cerrarModal()" class="text-slate-400 hover:text-red-500 text-2xl font-bold transition-colors">&times;</button>
             </div>
-            <p id="texto-referencia" class="text-sm text-brand-soft leading-relaxed break-words bg-brand-surface p-4 rounded-xl border border-slate-200/80 font-body"></p>
+            <p id="texto-referencia" class="max-h-[60vh] overflow-y-auto text-sm text-brand-soft leading-relaxed break-words bg-brand-surface p-4 rounded-xl border border-slate-200/80 font-body"></p>
             <button onclick="cerrarModal()" class="mt-6 w-full bg-brand-deep hover:bg-brand-primary text-white font-semibold py-3 rounded-pill transition-colors shadow-md">Cerrar</button>
         </div>
     </div>
@@ -432,32 +441,42 @@
 
     <!-- MOTOR CENTRAL JAVASCRIPT -->
     <script>
+        // Metano de relleno sanitario evitado en Mexico (solo materiales biodegradables): metodo IPCC 2006 Vol. 5 con parametros del INEGYCEI
+        // (igual que el factor de relleno del motor de calculo): DOC papel/carton 0.40 x DOCf 0.5 x MCF 0.72 (sitios de Mexico) x F 0.5 x 16/12 x GWP CH4 28
+        // = 2.688 kg CO2e/kg, sin captura de biogas ni oxidacion. Plasticos, vidrio, metales, electronicos y llantas: DOC 0 (no se suma nada).
+        const REL_PAPEL = 0.40 * 0.5 * 0.72 * 0.5 * (16 / 12) * 28;
+        // Reciclaje mixto: proporcion del metano generado por WARM v16 (Exhibit 6-7): mezcla 2.01 vs. papel mixto residencial 2.29 MTCO2e/short ton.
+        const REL_MIXTO = REL_PAPEL * (2.01 / 2.29);
+
+        // Factores WARM v16 (EPA, dic-2023), "Net Recycling Emissions" (MTCO2e por short ton) y "Net Energy, Recycling" (millones de Btu por short ton),
+        // convertidos a kg CO2e/kg y BTU/kg (1 short ton = 907.185 kg). Cada factor compara el reciclaje contra la produccion con insumos virgenes.
         const materiales = [
-            { id: "papel_mixto", nombre: "Papel Mixto", co2: 3.91, btu: 22670 },
-            { id: "plastico_mixto", nombre: "Plástico Mixto", co2: 1.02021, btu: 38610 },
-            { id: "metal_mixto", nombre: "Metal Mixto", co2: 4.84042, btu: 73360 },
-            { id: "electronicos", nombre: "Electrónicos", co2: 0.99634, btu: 15450 },
-            { id: "vidrio", nombre: "Vidrio", co2: 0.30434, btu: 2340 },
-            { id: "papel", nombre: "Papel", co2: 3.15674, btu: 11110 },
-            { id: "carton", nombre: "Cartón", co2: 3.45674, btu: 16650 },
-            { id: "pet", nombre: "PET", co2: 1.14169, btu: 31510 },
-            { id: "hdpe", nombre: "HDPE", co2: 0.83605, btu: 49360 },
-            { id: "pp", nombre: "PP", co2: 0.85796, btu: 49050 },
-            { id: "metal_ferroso", nombre: "Metal Ferroso", co2: 2.01952, btu: 2201 },
-            { id: "aluminio", nombre: "Aluminio", co2: 10.0612, btu: 163390 },
-            { id: "llantas", nombre: "Llantas", co2: 0.411, btu: 3970 },
-            { id: "reciclaje_mixto", nombre: "Reciclaje Mixto", co2: 3.091, btu: 16470 }
+            { id: "papel_mixto", nombre: "Papel Mixto", co2: 3.91, btu: 22670, rell: REL_PAPEL },
+            { id: "plastico_mixto", nombre: "Plástico Mixto", co2: 1.02021, btu: 38610, rell: 0 },
+            { id: "metal_mixto", nombre: "Metal Mixto", co2: 4.84042, btu: 73360, rell: 0 },
+            { id: "electronicos", nombre: "Electrónicos", co2: 0.99634, btu: 15450, rell: 0 },
+            { id: "vidrio", nombre: "Vidrio", co2: 0.30434, btu: 2340, rell: 0 },
+            { id: "papel", nombre: "Papel", co2: 3.15674, btu: 11110, rell: REL_PAPEL },
+            { id: "carton", nombre: "Cartón", co2: 3.45674, btu: 16650, rell: REL_PAPEL },
+            { id: "pet", nombre: "PET", co2: 1.14169, btu: 31510, rell: 0 },
+            { id: "hdpe", nombre: "HDPE", co2: 0.83605, btu: 49360, rell: 0 },
+            { id: "pp", nombre: "PP", co2: 0.87083, btu: 49050, rell: 0 },
+            { id: "metal_ferroso", nombre: "Metal Ferroso", co2: 2.01952, btu: 22010, rell: 0 },
+            { id: "aluminio", nombre: "Aluminio", co2: 10.0612, btu: 168390, rell: 0 },
+            { id: "llantas", nombre: "Llantas", co2: 0.41888, btu: 3970, rell: 0 },
+            { id: "reciclaje_mixto", nombre: "Reciclaje Mixto", co2: 3.091, btu: 16470, rell: REL_MIXTO }
         ];
 
         const referencias = {
-            1: "Modelo de Reducción de Residuos WARM v16 de la Agencia de Protección Ambiental de Estados Unidos (EPA). <br><a href='https://www.epa.gov/waste-reduction-model/versions-waste-reduction-model#v16' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
-            2: "Conversiones de datos de energía. SENER. <br><a href='https://base.energia.gob.mx/nacei/factores_conversion.aspx' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
+            1: "Modelo de Reducción de Residuos WARM v16 de la Agencia de Protección Ambiental de Estados Unidos (EPA), diciembre 2023: emisiones netas de reciclaje (MTCO₂e por short ton) convertidas a kg CO₂e por kg. Compara el reciclaje contra la producción con insumos vírgenes. <br><strong class='block mt-3'>Relleno sanitario:</strong> a papel y cartón se les suma el metano que habrían emitido en un relleno de México: 2.688 kg CO₂e por kg (método IPCC 2006 con parámetros del INEGYCEI: 0.40 × 0.5 × 0.72 × 0.5 × 16/12 × 28, sin captura de biogás). Plásticos, vidrio y metales no emiten metano en el relleno, así que no suman nada. Reciclaje Mixto suma 2.36 kg CO₂e por kg (proporción de WARM v16). <br><strong class='block mt-3'>Material de la calculadora → nombre en WARM v16:</strong><ul class='mt-2 space-y-0.5 text-xs'><li>Papel Mixto → Mixed Paper (general)</li><li>Plástico Mixto → Mixed Plastics</li><li>Metal Mixto → Mixed Metals</li><li>Electrónicos → Mixed Electronics</li><li>Vidrio → Glass</li><li>Papel → Office Paper (papel de oficina)</li><li>Cartón → Corrugated Containers (cartón corrugado)</li><li>PET → PET</li><li>HDPE → HDPE</li><li>PP → PP</li><li>Metal Ferroso → Steel Cans (latas de acero)</li><li>Aluminio → Aluminum Cans (latas de aluminio)</li><li>Llantas → Tires</li><li>Reciclaje Mixto → Mixed Recyclables</li></ul> <br><a href='https://www.epa.gov/waste-reduction-model/versions-waste-reduction-model#v16' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
+            2: "Energía del reciclaje: WARM v16 (millones de Btu por short ton) para los mismos materiales de la referencia 1. Conversiones: SENER (barril = 158.987 L; Btu = 1,055.056 J; kWh = 3.6 MJ). Equivalencia en petróleo: poder calorífico del crudo promedio nacional, 6,427.76 MJ/barril (CONUEE, Lista de combustibles 2025). Es solo una equivalencia energética: no se ahorra petróleo directamente. <br><a href='https://base.energia.gob.mx/nacei/factores_conversion.aspx' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
             3: "Comisión Nacional de Áreas Naturales Protegidas (CONANP) - Día del Árbol. <br><a href='https://www.gob.mx/conanp/articulos/dia-mexicano-del-arbol-165506' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
-            4: "Consumo de energía de una casa promedio en México. SEMARNAT. <br><a href='https://apps1.semarnat.gob.mx:8443/dgeia/compendio_2021/dgeiawf.semarnat.gob.mx_8080/ibi_apps/WFServlet1a10.html' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
-            5: "Emisiones anuales de Vehículo tipo sedán NISSAN SENTRA 2021. SENER - CONUEE. <br><a href='https://www.gob.mx/cms/uploads/attachment/file/789190/Cat_logo_de_Rendimientos_2021_V22.08.pdf' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
-            6: "Promedio per cápita anual (5.1601 T CO₂E) para una persona en Monterrey. Datos de MIDE Monterrey e INEGI. <br><a href='https://mide.monterrey.gob.mx/catalogue/#/document/251' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
-            7: "Kilómetros recorridos en vehículo tipo sedán. SENER - CONUEE. <br><a href='https://www.gob.mx/cms/uploads/attachment/file/789190/Cat_logo_de_Rendimientos_2021_V22.08.pdf' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
-            8: "Promedio por pasajero (115.668 kg) en vuelos redondos MTY-CDMX. ICCT. <br><a href='https://theicct.org/sites/default/files/publications/ICCT_CO2-commercl-aviation-2018_20190918.pdf' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>"
+            4: "Consumo de electricidad por vivienda en México: 1,858.24 kWh/vivienda en 2019 (1.858 MWh al año). SEMARNAT, Compendio de Estadísticas Ambientales 2021 (CONUEE, BIEE). <br><a href='https://apps1.semarnat.gob.mx:8443/dgeia/compendio_2021/archivos/02_energia/d2_energia06_16.pdf' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
+            5: "Emisiones anuales de un auto de pasajeros promedio en uso: 0.20259 kg CO₂e/km (rendimiento de la flota 12.57 km/L, EPA Emission Factors Hub 2025, y factor de gasolina mexicana, Acuerdo SEMARNAT 2015 × CONUEE 2025) × 15,000 km al año (supuesto). <br><a href='https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
+            6: "Emisiones per cápita de 2020 en el municipio de Monterrey: 5.16 t CO₂e por habitante (Inventario Municipal de Emisiones de GyCEI 2010-2020, Municipio de Monterrey, publicado en MIDE Monterrey). <br><a href='https://mide.monterrey.gob.mx/catalogue/#/document/251' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
+            7: "Kilómetros recorridos en un auto de pasajeros promedio en uso (0.20259 kg CO₂e/km): EPA Emission Factors Hub 2025 y factor de gasolina mexicana (SEMARNAT 2015 × CONUEE 2025). <br><a href='https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
+            8: "Vuelo redondo MTY-CDMX por pasajero: 109.5 kg CO₂e = 2 × 713.2 km (distancia entre aeropuertos) × 76.8 g CO₂e por pasajero-km. Intensidad de los vuelos domésticos de México en 2023: 92.9 g CO₂e por pasajero-km con la producción del combustible (ICCT, Greenhouse gas emissions from commercial aviation in 2023, Tabla B2), convertida a solo combustión (÷ 1.21, factor del mismo informe). Verificación: DEFRA/DESNZ 2026 da 107.8 kg. <br><a href='https://theicct.org/publications/' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>",
+            9: "Vuelo redondo GDL-CDMX por pasajero: 70.5 kg CO₂e = 2 × 459.1 km (distancia entre aeropuertos) × 76.8 g CO₂e por pasajero-km. Intensidad de los vuelos domésticos de México en 2023: 92.9 g CO₂e por pasajero-km con la producción del combustible (ICCT, Greenhouse gas emissions from commercial aviation in 2023, Tabla B2), convertida a solo combustión (÷ 1.21, factor del mismo informe). Verificación: DEFRA/DESNZ 2026 da 69.4 kg. <br><a href='https://theicct.org/publications/' target='_blank' class='text-brand-primary font-bold hover:underline mt-3 inline-block'>Ver fuente externa &rarr;</a>"
         };
 
         const contenedor = document.getElementById("inputs-container");
@@ -471,29 +490,53 @@
             contenedor.appendChild(div);
         });
 
+        // ---- Conversiones y equivalencias ----
+        const LITROS_POR_BARRIL = 158.987295;                 // SENER (factores de conversion)
+        const BTU_POR_KWH = 3600000 / 1055.05585;             // 1 kWh = 3.6 MJ; 1 Btu = 1055.05585 J (SENER) -> 3,412.14 Btu
+        // Petroleo crudo (promedio de la produccion nacional): 6,427.76 MJ/barril (CONUEE, Lista de combustibles 2025)
+        const BTU_POR_LITRO_PETROLEO = (6427.76 * 1e6 / 1055.05585) / LITROS_POR_BARRIL;   // 38,321 Btu/L
+        // Vivienda promedio de Mexico: 1,858.24 kWh/vivienda en 2019 (SEMARNAT, Compendio 2021; CONUEE BIEE)
+        const MWH_VIVIENDA_MX = 1.858243;
+        // Vuelos redondos por pasajero: distancia ortodromica entre aeropuertos x 2 x intensidad de los vuelos domesticos de Mexico.
+        // ICCT 2023 (Greenhouse gas emissions from commercial aviation in 2023, Tabla B2): 92.9 g CO2e/pasajero-km con produccion del combustible (WTW);
+        // se pasa a solo combustion dividiendo entre 1.21 (factor 3.84/3.16 del propio informe) = 76.8 g. Contraste: DEFRA/DESNZ 2026, vuelo corto
+        // sin forzamiento radiativo = 75.6 g (diferencia de 1.6%).
+        const FACTOR_VUELO_KG_PKM = (92.9 / 1.21) / 1000;
+        const KM_MTY_CDMX = 713.16, KM_GDL_CDMX = 459.08;
+        const KG_VUELO_MTY_CDMX = 2 * KM_MTY_CDMX * FACTOR_VUELO_KG_PKM;   // 109.51 kg
+        const KG_VUELO_GDL_CDMX = 2 * KM_GDL_CDMX * FACTOR_VUELO_KG_PKM;   // 70.49 kg
+        // Auto de pasajeros promedio EN USO: 29.6 mpg = 12.57 km/L (EPA Emission Factors Hub 2025) x gasolina mexicana 2.54618 kgCO2e/L
+        // (Acuerdo SEMARNAT 2015 x CONUEE 2025) = 0.20259 kgCO2e/km. Recorrido anual supuesto: 15,000 km.
+        const KG_CO2_KM_AUTO = 0.20259;
+        const KM_ANUALES_AUTO = 15000;
+
         function calcularTotal() {
             let totalCO2 = 0;
             let totalBTU = 0;
+            let totalRelleno = 0;   // parte del total que viene del metano de relleno evitado
 
             materiales.forEach(mat => {
                 const kg = parseFloat(document.getElementById(mat.id).value) || 0;
-                totalCO2 += kg * mat.co2;
+                totalCO2 += kg * (mat.co2 + mat.rell);
+                totalRelleno += kg * mat.rell;
                 totalBTU += kg * mat.btu;
             });
 
-            const litrosPE = totalBTU / 36292.2348;
-            const barrilesPE = litrosPE / 158.987295;
-            const kWh = totalBTU / 3412.1416643;
+            const litrosPE = totalBTU / BTU_POR_LITRO_PETROLEO;
+            const barrilesPE = litrosPE / LITROS_POR_BARRIL;
+            const kWh = totalBTU / BTU_POR_KWH;
             const mWh = kWh / 1000;
 
             const arboles = totalCO2 / 12;
-            const casas = mWh / 2.96742;
-            const autos = totalCO2 / 2430;
+            const casas = mWh / MWH_VIVIENDA_MX;
+            const autos = totalCO2 / (KG_CO2_KM_AUTO * KM_ANUALES_AUTO);
             const personas = totalCO2 / 5160.132;
-            const kilometros = totalCO2 / 0.162;
-            const vuelos = totalCO2 / 115.668;
+            const kilometros = totalCO2 / KG_CO2_KM_AUTO;
+            const vuelos = totalCO2 / KG_VUELO_MTY_CDMX;
+            const vuelosGdl = totalCO2 / KG_VUELO_GDL_CDMX;
 
             document.getElementById("res-co2-total").innerText = formatearNumero(totalCO2);
+            document.getElementById("res-co2-relleno").innerText = formatearNumero(totalRelleno);
             document.getElementById("res-mwh-total").innerText = formatearNumero(mWh);
             document.getElementById("res-kwh-total").innerText = formatearNumero(kWh);
 
@@ -503,6 +546,7 @@
             document.getElementById("res-personas").innerText = formatearNumero(personas);
             document.getElementById("res-km").innerText = formatearNumero(kilometros);
             document.getElementById("res-vuelos").innerText = formatearNumero(vuelos);
+            document.getElementById("res-vuelos-gdl").innerText = formatearNumero(vuelosGdl);
             document.getElementById("res-litros").innerText = formatearNumero(litrosPE);
             document.getElementById("res-barriles").innerText = formatearNumero(barrilesPE);
 
@@ -510,16 +554,17 @@
 Ruta Sustentable (rutasustentable.com)
 
 He reciclado materiales que equivalen a:
-☁️ ${formatearNumero(totalCO2)} kg de CO₂e evitados
+☁️ ${formatearNumero(totalCO2)} kg de CO₂e evitados (incluye ${formatearNumero(totalRelleno)} kg de metano de relleno evitado)
 ⚡ ${formatearNumero(kWh)} kWh de energía ahorrada
 
 Mis equivalencias ambientales:
 🌳 ${formatearNumero(arboles)} árboles plantados
-💡 ${formatearNumero(casas)} casas iluminadas (1 año)
+💡 ${formatearNumero(casas)} casas abastecidas de electricidad (1 año)
 🚗 ${formatearNumero(autos)} autos fuera de circulación
 👤 ${formatearNumero(personas)} huellas de carbono (MTY)
 🛣️ ${formatearNumero(kilometros)} km no recorridos en auto
 ✈️ ${formatearNumero(vuelos)} vuelos redondos MTY-CDMX
+✈️ ${formatearNumero(vuelosGdl)} vuelos redondos GDL-CDMX
 🛢️ ${formatearNumero(litrosPE)} litros de petróleo ahorrados
 
 Mide tu impacto ambiental gratis en Ruta Sustentable.`;
