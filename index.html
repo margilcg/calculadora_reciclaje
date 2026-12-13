@@ -105,6 +105,69 @@
             transform-origin: left;
             transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
         }
+        /* ===== GLASS UI ===== */
+        .glass {
+            background: linear-gradient(135deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.05) 100%);
+            border: 1px solid rgba(255,255,255,.18);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            backdrop-filter: blur(18px) saturate(150%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 12px 40px -14px rgba(0,0,0,.5);
+        }
+        .glass-strong {
+            background: linear-gradient(135deg, rgba(20,52,60,.6) 0%, rgba(11,34,40,.5) 100%);
+            border: 1px solid rgba(255,255,255,.16);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            backdrop-filter: blur(24px) saturate(160%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 20px 50px -18px rgba(0,0,0,.6);
+        }
+        .program-row.glass:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.08) 100%);
+        }
+        .orb { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; z-index: -1; }
+
+        /* Barra superior flotante */
+        #top-bar { transition: background .35s ease, box-shadow .35s ease; }
+        #top-bar.nav-scrolled { background: linear-gradient(135deg, rgba(20,52,60,.8) 0%, rgba(11,34,40,.78) 100%); }
+        #top-bar .nav-link.activo { color: #fff; background: rgba(255,255,255,.14); }
+
+        /* Menú lateral de cristal */
+        #menu-scrim {
+            background: rgba(4,14,17,.5);
+            -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+            opacity: 0; visibility: hidden;
+            transition: opacity .35s ease, visibility 0s linear .35s;
+        }
+        #menu-scrim.open { opacity: 1; visibility: visible; transition: opacity .35s ease, visibility 0s; }
+        #side-menu {
+            background:
+                radial-gradient(120% 55% at 50% 112%, rgba(52,211,153,.30) 0%, transparent 62%),
+                linear-gradient(160deg, rgba(26,62,72,.86) 0%, rgba(11,34,40,.92) 100%);
+            border: 1px solid rgba(255,255,255,.18);
+            -webkit-backdrop-filter: blur(28px) saturate(160%);
+            backdrop-filter: blur(28px) saturate(160%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 30px 80px -20px rgba(0,0,0,.7);
+            transform: translateX(115%); visibility: hidden;
+            transition: transform .5s cubic-bezier(.16,1,.3,1), visibility 0s linear .5s;
+            overflow-y: auto;
+        }
+        #side-menu.open { transform: translateX(0); visibility: visible; transition: transform .5s cubic-bezier(.16,1,.3,1), visibility 0s; }
+        .side-link { display: flex; align-items: center; gap: 1rem; padding: .6rem .75rem; border-radius: 1.1rem; font-size: 15px; color: rgba(255,255,255,.9); transition: background .25s ease, color .25s ease; }
+        .side-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+        .side-link .ico { width: 2.5rem; height: 2.5rem; border-radius: .85rem; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); flex-shrink: 0; }
+        .side-link .ico svg { width: 1.2rem; height: 1.2rem; }
+        .side-link.destacado { background: rgba(52,211,153,.14); border: 1px solid rgba(52,211,153,.32); color: #34d399; }
+        .side-link.destacado .ico { background: rgba(52,211,153,.18); border-color: rgba(52,211,153,.35); }
+
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .glass { background: rgba(23,52,60,.92); }
+            .glass-strong, #top-bar.nav-scrolled { background: rgba(11,34,40,.95); }
+            #menu-scrim { background: rgba(4,14,17,.8); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #side-menu, #side-menu.open, #menu-scrim, #menu-scrim.open { transition: none; }
+        }
+        .side-link.activo { background: rgba(255,255,255,.12); color: #fff; }
+        @media (max-width: 639px) { #top-bar:has(#btn-instalar:not(.hidden)) .wordmark { display: none; } }
     </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -124,71 +187,71 @@
         </div>
     </div>
 
-    <!-- FULLSCREEN MENU OVERLAY -->
-    <div id="menu-overlay" class="fixed inset-0 z-[150] bg-brand-deep/95 backdrop-blur-xl text-white opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col justify-between p-6 sm:p-12">
+    <!-- BARRA SUPERIOR FLOTANTE (GLASS) -->
+    <header id="top-bar" class="glass-strong fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-[120] w-[calc(100%-1.5rem)] max-w-6xl rounded-pill flex items-center justify-between gap-3 pl-5 pr-2 py-2 text-xs sm:text-sm text-white" style="top:calc(env(safe-area-inset-top,0px) + .75rem)">
+        <a href="https://rutasustentable.com/" class="flex items-center gap-2.5 group shrink-0" aria-label="Ruta Sustentable, inicio">
+            <svg class="w-5 h-5 text-brand-light transition-transform duration-300 group-hover:rotate-45 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
+            <span class="wordmark text-[13px] sm:text-sm font-medium uppercase tracking-[0.2em]">Ruta <span class="text-brand-light">Sustentable</span></span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1 text-white/80" aria-label="Principal"><a href="https://rutasustentable.com/#herramientas" class="nav-link rounded-pill px-4 py-2 hover:text-white hover:bg-white/10 transition-colors">Herramientas</a><a href="https://rutasustentable.com/#metodologia" class="nav-link rounded-pill px-4 py-2 hover:text-white hover:bg-white/10 transition-colors">Metodología</a><a href="index.html" class="nav-link activo rounded-pill px-4 py-2 hover:text-white hover:bg-white/10 transition-colors">Reciclaje</a><a href="https://rutasustentable.com/nosotros" class="nav-link rounded-pill px-4 py-2 hover:text-white hover:bg-white/10 transition-colors">Quiénes Somos</a></nav>
+        <div class="flex items-center gap-2">
+            <button type="button" class="btn-instalar btn-instalar-desktop bg-brand-light hover:bg-white text-brand-deep text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-pill transition-all items-center gap-2"><span>📱</span> Instalar como App</button>
+            <a href="https://rutasustentable.com/" class="hidden sm:inline-flex items-center gap-2 rounded-pill bg-white/10 hover:bg-white/20 border border-white/15 px-4 py-2.5 text-xs uppercase tracking-wider transition-colors">← Inicio</a>
+            <button onclick="toggleMenu()" class="w-10 h-10 rounded-pill bg-white/15 hover:bg-white/25 flex flex-col items-center justify-center gap-[5px] transition-colors" aria-label="Abrir menú" aria-controls="side-menu" aria-expanded="false">
+                <span class="w-4 h-[1.5px] bg-white"></span>
+                <span class="w-4 h-[1.5px] bg-white"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MENÚ LATERAL DE CRISTAL -->
+    <div id="menu-scrim" class="fixed inset-0 z-[140]" onclick="toggleMenu(false)" aria-hidden="true"></div>
+    <aside id="side-menu" class="fixed top-3 right-3 bottom-3 z-[150] w-[calc(100%-1.5rem)] max-w-sm rounded-card-lg text-white flex flex-col p-5 sm:p-6" aria-label="Menú de navegación" aria-hidden="true">
         <div class="flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2.5 text-white">
-                <svg class="w-5 h-5 text-brand-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/>
-                </svg>
-                <span class="font-logo text-sm sm:text-base font-medium uppercase tracking-[0.2em]">Ruta Sustentable</span>
+            <a href="https://rutasustentable.com/" class="flex items-center gap-2.5 text-white">
+                <svg class="w-5 h-5 text-brand-light shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
+                <span class="text-sm font-medium uppercase tracking-[0.2em]">Ruta Sustentable</span>
             </a>
-            <button onclick="toggleMenu()" class="w-10 h-10 rounded-pill bg-white/15 hover:bg-white/25 flex items-center justify-center transition-transform duration-300 hover:rotate-90" aria-label="Cerrar menú">
+            <button onclick="toggleMenu(false)" class="w-10 h-10 rounded-pill bg-white/15 hover:bg-white/25 flex items-center justify-center transition-transform duration-300 hover:rotate-90" aria-label="Cerrar menú">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
         </div>
 
-        <nav class="flex flex-col gap-3 my-auto">
-            <a href="https://rutasustentable.com/#herramientas" class="text-3xl sm:text-6xl font-medium tracking-tight hover:text-brand-light transition-colors">01. Herramientas</a>
-            <a href="https://rutasustentable.com/#metodologia" class="text-3xl sm:text-6xl font-medium tracking-tight hover:text-brand-light transition-colors">02. Metodología</a>
-            <a href="https://calculadorareciclaje.org/" target="_blank" class="text-3xl sm:text-6xl font-medium tracking-tight hover:text-brand-light transition-colors">03. Reciclaje</a>
-            <a href="https://rutasustentable.com/huella-carbono" class="text-3xl sm:text-6xl font-medium tracking-tight hover:text-brand-light transition-colors">04. Huella de Carbono</a>
-            <a href="https://rutasustentable.com/empresas" class="text-3xl sm:text-6xl font-medium tracking-tight text-brand-light hover:text-white transition-colors">05. Acceso Empresas</a>
+        <p class="mt-8 mb-2 px-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white/50">Menú</p>
+        <nav class="flex flex-col gap-1" aria-label="Menú">
+            <a href="https://rutasustentable.com/#herramientas" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span>Herramientas</a>
+            <a href="https://rutasustentable.com/#metodologia" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Metodología</a>
+            <a href="index.html" onclick="toggleMenu(false)" class="side-link activo"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4"/><path d="M20 20v-4h-4"/></svg></span>Reciclaje</a>
+            <a href="https://rutasustentable.com/huella-carbono" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 20 5c0 10-5 15-14 15"/><path d="M5 19l8-8"/></svg></span>Huella de Carbono</a>
+            <a href="https://rutasustentable.com/nosotros" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Quiénes Somos</a>
+            <a href="https://rutasustentable.com/empresas" class="side-link destacado mt-2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M3 21h18"/><path d="M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/></svg></span>Acceso Empresas</a>
         </nav>
 
-        <div class="border-t border-white/15 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-white/70">
-            <a href="empresas.html" class="inline-flex items-center gap-2 rounded-pill bg-white text-brand-deep px-6 py-3 font-semibold uppercase tracking-wider hover:bg-brand-light transition-colors">
+        <div class="mt-auto pt-8">
+            <a href="https://rutasustentable.com/empresas" class="inline-flex w-full items-center justify-center gap-2 rounded-pill bg-white text-brand-deep px-6 py-3.5 text-xs font-semibold uppercase tracking-wider hover:bg-brand-light transition-colors">
                 Portal Corporativo
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <div class="flex gap-6">
+            <div class="mt-5 flex flex-col gap-1.5 text-xs text-white/65">
                 <a href="mailto:contacto@rutasustentable.com" class="hover:text-white">contacto@rutasustentable.com</a>
-                <a href="legales.html" class="hover:text-white">Privacidad y Términos</a>
+                <a href="https://rutasustentable.com/legales.html" class="hover:text-white">Privacidad y Términos</a>
             </div>
         </div>
-    </div>
+    </aside>
 
-    <main class="w-full">
+        <main class="w-full">
         <!-- 1. HERO EDITORIAL (ESTILO BASELINE) · ancho completo -->
         <section class="relative isolate overflow-hidden rounded-b-card-lg bg-brand-deep text-white">
             <div class="absolute inset-0 -z-10 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=2000&q=85" alt="Naturaleza y reciclaje" class="w-full h-full object-cover opacity-30">
-                <div class="absolute inset-0 bg-gradient-to-b from-[#0b2228]/85 via-[#0f2f63]/55 to-[#0b2228]/95"></div>
+                <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=2000&q=85" alt="Naturaleza y reciclaje" class="w-full h-full object-cover opacity-70">
+                <div class="absolute inset-0 bg-gradient-to-b from-[#0b2228]/50 via-[#0f2f63]/25 to-[#0b2228]/85"></div>
+                <div class="orb w-[26rem] h-[26rem] bg-emerald-400/25 top-[35%] -left-24" style="z-index:0"></div>
+                <div class="orb w-[30rem] h-[30rem] bg-sky-500/25 -top-20 right-[6%]" style="z-index:0"></div>
             </div>
 
             <div class="w-full max-w-[1440px] mx-auto px-5 pb-6 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] sm:px-10 sm:pb-10 sm:pt-[calc(env(safe-area-inset-top,0px)+2.5rem)] flex flex-col justify-between min-h-[28rem] sm:min-h-[34rem]">
-            <!-- Header Superior -->
-            <header class="flex items-center justify-between gap-4 border-b border-white/15 pb-5">
-                <a href="index.html" class="flex items-center gap-2.5">
-                    <svg class="w-5 h-5 text-brand-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/>
-                    </svg>
-                    <span class="font-logo text-xs sm:text-sm font-medium uppercase tracking-[0.2em]">Ruta <span class="text-brand-light">Sustentable</span></span>
-                </a>
-
-                <div class="flex items-center gap-3">
-                    <button type="button" class="btn-instalar btn-instalar-desktop bg-brand-light hover:bg-white text-brand-deep text-xs font-bold uppercase tracking-wider py-2 px-4 rounded-pill shadow-md transition-all items-center gap-2">
-                        <span>📱</span> Instalar como App
-                    </button>
-                    <a href="index.html" class="inline-flex items-center gap-2 rounded-pill bg-white/10 hover:bg-white/20 border border-white/15 px-4 py-2 text-xs uppercase tracking-wider transition-colors">
-                        <span>← Inicio</span>
-                    </a>
-                    <button onclick="toggleMenu()" class="w-10 h-10 rounded-pill bg-white/15 backdrop-blur-md hover:bg-white/25 flex flex-col items-center justify-center gap-[5px] transition-colors" aria-label="Abrir menú">
-                        <span class="w-4 h-[1.5px] bg-white"></span>
-                        <span class="w-4 h-[1.5px] bg-white"></span>
-                    </button>
-                </div>
-            </header>
+            <!-- Espacio para la barra flotante -->
+            <div class="h-12 sm:h-14" aria-hidden="true"></div>
 
             <!-- Instalar como App (solo móvil) -->
             <div class="pt-4 flex justify-start">
@@ -409,9 +472,11 @@
         </section>
 
         <!-- FOOTER -->
-        <footer class="rounded-card-lg bg-[#07161a] text-white mt-3 px-6 pt-6 pb-[calc(env(safe-area-inset-bottom,0px)+1.5rem)] sm:px-10 sm:pt-10 sm:pb-[calc(env(safe-area-inset-bottom,0px)+2.5rem)]">
+        <footer class="relative isolate overflow-hidden rounded-card-lg bg-[#07161a] text-white mt-3 px-6 pt-6 pb-[calc(env(safe-area-inset-bottom,0px)+1.5rem)] sm:px-10 sm:pt-10 sm:pb-[calc(env(safe-area-inset-bottom,0px)+2.5rem)]">
+            <div class="orb w-[24rem] h-[24rem] bg-emerald-400/20 -top-24 -left-16"></div>
+            <div class="orb w-[24rem] h-[24rem] bg-sky-500/20 top-10 -right-16"></div>
             <div class="max-w-5xl mx-auto">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15">
+                <div class="glass rounded-card-lg p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div class="md:col-span-2 space-y-2">
                         <h4 class="text-xs font-semibold text-brand-light uppercase tracking-[0.2em]">⚖️ Nota Metodológica y Legal</h4>
                         <p class="text-xs text-white/65 leading-relaxed font-body text-justify">
@@ -428,11 +493,11 @@
                         </a>
                     </div>
                 </div>
-                <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
                     <p>© 2026 M.C. Jesús Margil Coronado G. Todos los derechos reservados.</p>
                     <div class="flex gap-6">
-                        <a href="/legales" class="hover:text-white transition-colors">Privacidad</a>
-                        <a href="/legales" class="hover:text-white transition-colors">Términos</a>
+                        <a href="https://rutasustentable.com/legales.html" class="hover:text-white transition-colors">Privacidad</a>
+                        <a href="https://rutasustentable.com/legales.html" class="hover:text-white transition-colors">Términos</a>
                     </div>
                 </div>
             </div>
@@ -466,14 +531,34 @@
 
     <!-- Script de aparición rápida y Menu -->
     <script>
-        function toggleMenu() {
-            const overlay = document.getElementById('menu-overlay');
-            if (!overlay.classList.contains('pointer-events-none')) {
-                overlay.classList.add('opacity-0', 'pointer-events-none');
-            } else {
-                overlay.classList.remove('opacity-0', 'pointer-events-none');
-            }
+        function toggleMenu(force) {
+            const panel = document.getElementById('side-menu');
+            const scrim = document.getElementById('menu-scrim');
+            const btn = document.querySelector('[aria-controls="side-menu"]');
+            if (!panel || !scrim) return;
+            const abrir = (typeof force === 'boolean') ? force : !panel.classList.contains('open');
+            panel.classList.toggle('open', abrir);
+            scrim.classList.toggle('open', abrir);
+            panel.setAttribute('aria-hidden', String(!abrir));
+            if (btn) btn.setAttribute('aria-expanded', String(abrir));
+            document.body.style.overflow = abrir ? 'hidden' : '';
         }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+        (function () {
+            const bar = document.getElementById('top-bar');
+            if (!bar) return;
+            const onScroll = () => bar.classList.toggle('nav-scrolled', window.scrollY > 40);
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+            const links = bar.querySelectorAll('.nav-link[data-sec]');
+            if (!links.length) return;
+            const secObs = new IntersectionObserver((entries) => {
+                entries.forEach(en => {
+                    if (en.isIntersecting) links.forEach(a => a.classList.toggle('activo', a.dataset.sec === en.target.id));
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            links.forEach(a => { const el = document.getElementById(a.dataset.sec); if (el) secObs.observe(el); });
+        })();
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); } });
