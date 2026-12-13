@@ -206,22 +206,23 @@
 
     <!-- MENÚ LATERAL DE CRISTAL -->
     <div id="menu-scrim" class="fixed inset-0 z-[140]" onclick="toggleMenu(false)" aria-hidden="true"></div>
-    <aside id="side-menu" class="fixed top-3 right-3 bottom-3 z-[150] w-[calc(100%-1.5rem)] max-w-sm rounded-card-lg text-white flex flex-col p-5 sm:p-6" aria-label="Menú de navegación" aria-hidden="true">
-        <div class="flex items-center justify-between">
-            <a href="https://rutasustentable.com/" class="flex items-center gap-2.5 text-white">
-                <svg class="w-5 h-5 text-brand-light shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
-                <span class="text-sm font-medium uppercase tracking-[0.2em]">Ruta Sustentable</span>
-            </a>
-            <button onclick="toggleMenu(false)" class="w-10 h-10 rounded-pill bg-white/15 hover:bg-white/25 flex items-center justify-center transition-transform duration-300 hover:rotate-90" aria-label="Cerrar menú">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <aside id="side-menu" class="fixed top-3 right-3 bottom-3 z-[150] w-[calc(100%-4.5rem)] max-w-sm rounded-card-lg text-white flex flex-col p-5 sm:p-6" aria-label="Menú de navegación" aria-hidden="true">
+        <div class="flex items-center justify-between gap-3">
+            <button onclick="toggleMenu(false)" class="inline-flex items-center gap-2 h-10 pl-3 pr-4 rounded-pill bg-white/15 hover:bg-white/25 text-xs font-medium uppercase tracking-wider transition-colors" aria-label="Cerrar menú">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                Cerrar
             </button>
+            <a href="https://rutasustentable.com/" class="flex items-center gap-2.5 text-white" aria-label="Ruta Sustentable, inicio">
+                <svg class="w-5 h-5 text-brand-light shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
+                <span class="hidden min-[400px]:inline text-[13px] font-medium uppercase tracking-[0.2em]">Ruta Sustentable</span>
+            </a>
         </div>
 
         <p class="mt-8 mb-2 px-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white/50">Menú</p>
         <nav class="flex flex-col gap-1" aria-label="Menú">
             <a href="https://rutasustentable.com/#herramientas" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span>Herramientas</a>
             <a href="https://rutasustentable.com/#metodologia" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Metodología</a>
-            <a href="index.html" onclick="toggleMenu(false)" class="side-link activo"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4"/><path d="M20 20v-4h-4"/></svg></span>Reciclaje</a>
+            <a href="index.html" class="side-link activo"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4"/><path d="M20 20v-4h-4"/></svg></span>Reciclaje</a>
             <a href="https://rutasustentable.com/huella-carbono" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 20 5c0 10-5 15-14 15"/><path d="M5 19l8-8"/></svg></span>Huella de Carbono</a>
             <a href="https://rutasustentable.com/nosotros" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Quiénes Somos</a>
             <a href="https://rutasustentable.com/empresas" class="side-link destacado mt-2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M3 21h18"/><path d="M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/></svg></span>Acceso Empresas</a>
@@ -531,19 +532,70 @@
 
     <!-- Script de aparición rápida y Menu -->
     <script>
-        function toggleMenu(force) {
+        function setMenuUI(abrir) {
             const panel = document.getElementById('side-menu');
             const scrim = document.getElementById('menu-scrim');
             const btn = document.querySelector('[aria-controls="side-menu"]');
             if (!panel || !scrim) return;
-            const abrir = (typeof force === 'boolean') ? force : !panel.classList.contains('open');
             panel.classList.toggle('open', abrir);
             scrim.classList.toggle('open', abrir);
             panel.setAttribute('aria-hidden', String(!abrir));
             if (btn) btn.setAttribute('aria-expanded', String(abrir));
             document.body.style.overflow = abrir ? 'hidden' : '';
         }
+        // El menú se registra en el historial: el botón/gesto "atrás" del celular lo cierra sin salir de la página.
+        function toggleMenu(force) {
+            const panel = document.getElementById('side-menu');
+            if (!panel) return;
+            const abierto = panel.classList.contains('open');
+            const abrir = (typeof force === 'boolean') ? force : !abierto;
+            if (abrir === abierto) return;
+            if (abrir) {
+                history.pushState({ sideMenu: true }, '');
+                setMenuUI(true);
+            } else {
+                cerrarMenu();
+            }
+        }
+        function cerrarMenu(despues) {
+            const panel = document.getElementById('side-menu');
+            if (!panel || !panel.classList.contains('open')) { if (despues) despues(); return; }
+            if (history.state && history.state.sideMenu) {
+                if (despues) window.addEventListener('popstate', () => despues(), { once: true });
+                history.back();
+            } else {
+                setMenuUI(false);
+                if (despues) despues();
+            }
+        }
+        window.addEventListener('popstate', () => {
+            const panel = document.getElementById('side-menu');
+            if (panel && panel.classList.contains('open') && !(history.state && history.state.sideMenu)) setMenuUI(false);
+        });
+        if (history.state && history.state.sideMenu) history.replaceState(null, '');
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+        // Enlaces del menú: se cierra primero (para no dejar entradas fantasma en el historial) y luego se navega.
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest && e.target.closest('#side-menu a[href]');
+            if (!a) return;
+            const href = a.getAttribute('href') || '';
+            if (a.target === '_blank' || href.startsWith('mailto:')) { cerrarMenu(); return; }
+            e.preventDefault();
+            cerrarMenu(() => { location.href = a.href; });
+        });
+        // Deslizar el panel hacia la derecha lo cierra.
+        (function () {
+            const p = document.getElementById('side-menu');
+            if (!p) return;
+            let x0 = null, y0 = 0;
+            p.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+            p.addEventListener('touchend', (e) => {
+                if (x0 === null) return;
+                const t = e.changedTouches[0];
+                if (t.clientX - x0 > 70 && Math.abs(t.clientY - y0) < 60) toggleMenu(false);
+                x0 = null;
+            }, { passive: true });
+        })();
         (function () {
             const bar = document.getElementById('top-bar');
             if (!bar) return;
