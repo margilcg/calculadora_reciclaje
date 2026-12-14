@@ -561,7 +561,12 @@
             const panel = document.getElementById('side-menu');
             if (!panel || !panel.classList.contains('open')) { if (despues) despues(); return; }
             if (history.state && history.state.sideMenu) {
-                if (despues) window.addEventListener('popstate', () => despues(), { once: true });
+                if (despues) {
+                    // Sin restauración automática del scroll, para que el salto al ancla no se anule.
+                    const rest = history.scrollRestoration;
+                    history.scrollRestoration = 'manual';
+                    window.addEventListener('popstate', () => { despues(); setTimeout(() => { history.scrollRestoration = rest; }, 400); }, { once: true });
+                }
                 history.back();
             } else {
                 setMenuUI(false);
@@ -574,6 +579,15 @@
         });
         if (history.state && history.state.sideMenu) history.replaceState(null, '');
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+        // Tras cerrar con "atrás" el navegador restaura el scroll anterior; por eso el salto a un ancla se hace después, a mano.
+        function irAEnlace(a) {
+            const u = new URL(a.href, location.href);
+            if (u.hash.length > 1 && u.href.split('#')[0] === location.href.split('#')[0]) {
+                const el = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+                if (el) { history.pushState(null, '', u.hash); el.scrollIntoView(); return; }
+            }
+            location.href = a.href;
+        }
         // Enlaces del menú: se cierra primero (para no dejar entradas fantasma en el historial) y luego se navega.
         document.addEventListener('click', (e) => {
             const a = e.target.closest && e.target.closest('#side-menu a[href]');
@@ -581,7 +595,7 @@
             const href = a.getAttribute('href') || '';
             if (a.target === '_blank' || href.startsWith('mailto:')) { cerrarMenu(); return; }
             e.preventDefault();
-            cerrarMenu(() => { location.href = a.href; });
+            cerrarMenu(() => setTimeout(() => irAEnlace(a), 60));
         });
         // Deslizar el panel hacia la derecha lo cierra.
         (function () {
